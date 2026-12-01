@@ -1,0 +1,31 @@
+name: Prompt Sentinel
+description: Detect hidden prompt injection in GitHub text and risky agent workflow wiring
+author: UniqueOSS
+branding:
+  icon: shield
+  color: blue
+inputs:
+  policy:
+    description: warn, label, or fail when risks are found
+    default: warn
+  token:
+    description: Token with Issues write permission for label mode
+    default: ${{ github.token }}
+  label:
+    description: Existing label used by label mode
+    default: prompt-injection-review
+  text:
+    description: Optional additional untrusted text to scan
+  workflow-audit:
+    description: Audit workflow files for unsafe agent prompt wiring
+    default: 'true'
+outputs:
+  cleaned-text:
+    description: Sanitized event and supplied text for a later step
+  findings:
+    description: JSON array of findings
+  has-findings:
+    description: Whether risks were found
+runs:
+  using: node20
+  main: index.js
