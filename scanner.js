@@ -59,7 +59,7 @@ function scanWorkflow(contents, source) {
     const match = line.match(/^  ([A-Za-z0-9_-]+):\s*(?:#.*)?$/);
     if (match && !['permissions', 'env', 'defaults', 'outputs', 'strategy', 'needs', 'if', 'name'].includes(match[1])) {
       report(current);
-      current = { name: match[1], write: false, secret: false, prompt: false, eventText: false };
+      current = { name: match[1], write: rootWrite, secret: false, prompt: false, eventText: false };
     }
     if (!current) continue;
     if (/^\s{4,}(?:permissions:\s*write-all|write-all|contents:\s*write|pull-requests:\s*write|issues:\s*write)/.test(line)) current.write = true;
