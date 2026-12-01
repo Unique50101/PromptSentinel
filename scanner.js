@@ -49,13 +49,17 @@ function scanText(input, source = 'input') {
 
 function scanWorkflow(contents, source) {
   const findings = [];
+  const lines = String(contents).split(/\r?\n/);
+  const jobsStart = lines.findIndex(line => /^jobs:\s*$/.test(line));
+  const rootLines = jobsStart < 0 ? [] : lines.slice(0, jobsStart);
+  const rootWrite = rootLines.some(line => /^permissions:\s*write-all/.test(line) || /^\s{2,}(?:write-all|contents:\s*write|pull-requests:\s*write|issues:\s*write)/.test(line));
   let current = null;
   function report(job) {
     if (job && job.write && job.secret && job.prompt && job.eventText) {
       finding(findings, source, 'privileged-prompt-wiring', 'Job "' + job.name + '" combines untrusted event text in a prompt with secrets and write permissions.');
     }
   }
-  for (const line of String(contents).split(/\r?\n/)) {
+  for (const line of lines) {
     const match = line.match(/^  ([A-Za-z0-9_-]+):\s*(?:#.*)?$/);
     if (match && !['permissions', 'env', 'defaults', 'outputs', 'strategy', 'needs', 'if', 'name'].includes(match[1])) {
       report(current);
