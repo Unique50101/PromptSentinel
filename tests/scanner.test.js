@@ -37,7 +37,7 @@ test('flags workflow level write permission', () => {
   const expression = '$' + '{' + '{ github.event.issue.body }}';
   const secret = '$' + '{' + '{ secrets.API_TOKEN }}';
   const workflow = ['permissions:', '  contents: write', 'jobs:', '  agent:', '    env:',
-    '      TOKEN: ' + secret, '    steps:', '      - run: agent --prompt "' + expression + '"'].join('\\n');
+    '      TOKEN: ' + secret, '    steps:', '      - run: agent --prompt "' + expression + '"'].join('\n');
   assert.equal(scanWorkflow(workflow, 'agent.yml')[0].type, 'privileged-prompt-wiring');
 });
 
