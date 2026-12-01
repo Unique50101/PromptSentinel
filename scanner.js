@@ -62,7 +62,7 @@ function scanWorkflow(contents, source) {
       current = { name: match[1], write: false, secret: false, prompt: false, eventText: false };
     }
     if (!current) continue;
-    if (/^\s{4,}(?:write-all|contents:\s*write|pull-requests:\s*write|issues:\s*write)/.test(line)) current.write = true;
+    if (/^\s{4,}(?:permissions:\s*write-all|write-all|contents:\s*write|pull-requests:\s*write|issues:\s*write)/.test(line)) current.write = true;
     if (/\$\{\{\s*secrets\./.test(line)) current.secret = true;
     if (/\b(?:prompt|system prompt|user prompt|agent prompt)\b/i.test(line)) current.prompt = true;
     if (/\$\{\{[^}]*github\.event\.(?:issue\.(?:title|body)|pull_request\.(?:title|body)|comment\.body)/.test(line)) current.eventText = true;
