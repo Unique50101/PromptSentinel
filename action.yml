@@ -1,4 +1,4 @@
-name: Prompt Sentinel
+name: PromptSentinel
 description: Detect hidden prompt injection in GitHub text and risky agent workflow wiring
 author: UniqueOSS
 branding:
@@ -12,7 +12,7 @@ inputs:
     description: Token with Issues write permission for label mode
   label:
     description: Existing label used by label mode
-    default: prompt-injection-review
+    default: promptinjectionreview
   text:
     description: Optional additional untrusted text to scan
   workflow-audit:
