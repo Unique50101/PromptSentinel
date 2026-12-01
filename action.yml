@@ -10,7 +10,6 @@ inputs:
     default: warn
   token:
     description: Token with Issues write permission for label mode
-    default: ${{ github.token }}
   label:
     description: Existing label used by label mode
     default: prompt-injection-review
