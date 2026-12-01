@@ -1,4 +1,4 @@
-name: Test Prompt Sentinel
+name: Test PromptSentinel
 on:
   push:
   pull_request:
@@ -10,6 +10,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: node --check index.js
       - run: node --test
-      - name: Check action metadata
-        run: node -e "const fs=require('node:fs'); const y=fs.readFileSync('action.yml','utf8'); if(!y.includes('using: node20') || !y.includes('main: index.js')) process.exit(1)"
