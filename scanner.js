@@ -37,7 +37,7 @@ function scanText(input, source = 'input') {
     [ /(?:%[0-9a-fA-F]{2}){8,}/g, decodeURIComponent, 'Percent-encoded' ],
   ];
   for (const [pattern, decoder, name] of patterns) {
-    for (const match of original.matchAll(pattern)) {
+    for (const match of cleaned.matchAll(pattern)) {
       if (decodedInjection(match[0], decoder)) {
         finding(findings, source, 'encoded-payload', name + ' text decodes to prompt instructions and was removed.');
         cleaned = cleaned.replace(match[0], '[removed encoded payload]');
