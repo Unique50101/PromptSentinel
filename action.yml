@@ -1,4 +1,4 @@
-name: PromptSentinel
+name: PromptSentinel by UniqueOSS
 description: Detect hidden prompt injection in GitHub text and risky agent workflow wiring
 author: UniqueOSS
 branding:
