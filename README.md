@@ -19,7 +19,7 @@ A second check scans workflow YAML for event text inserted into prompt-like comm
         steps:
           - uses: actions/checkout@v4
           - id: sentinel
-            uses: Unique50101/PromptSentinel@main
+            uses: uniqueopensource/PromptSentinel@main
             with:
               policy: fail
           - name: Pass sanitized issue text to the agent
